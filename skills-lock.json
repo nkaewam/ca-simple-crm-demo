@@ -5,6 +5,11 @@
       "source": "google/adk-docs",
       "sourceType": "github",
       "computedHash": "82998a543795ede788f66f2243828b48ae5e0b6695e7a19d900bf4153c5fde46"
+    },
+    "gh-cli": {
+      "source": "github/awesome-copilot",
+      "sourceType": "github",
+      "computedHash": "cbe644b0c6760ae2a1eaafa39133920d889331327065d92a131675a665273e56"
     }
   }
 }
