@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "skills": {
+    "adk-dev-guide": {
+      "source": "google/adk-docs",
+      "sourceType": "github",
+      "computedHash": "82998a543795ede788f66f2243828b48ae5e0b6695e7a19d900bf4153c5fde46"
+    }
+  }
+}

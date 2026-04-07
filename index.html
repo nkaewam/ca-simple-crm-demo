@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRM Dashboard - Points Utilization</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Include Chart.js from CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation (Optional/Placeholder) -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>CRM System</h2>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" class="active">Dashboard</a></li>
+                <li><a href="#">Customers</a></li>
+                <li><a href="#">Campaigns</a></li>
+                <li><a href="#">Reports</a></li>
+                <li><a href="#">Settings</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-header">
+                <h1>Overview</h1>
+                <div class="user-profile">
+                    <span>Admin User</span>
+                    <div class="avatar">A</div>
+                </div>
+            </header>
+
+            <!-- KPI Cards -->
+            <section class="kpi-grid">
+                <div class="kpi-card">
+                    <h3>Total Customers</h3>
+                    <p class="kpi-value" id="kpi-customers">...</p>
+                    <span class="kpi-trend positive">+5.2% this month</span>
+                </div>
+                <div class="kpi-card">
+                    <h3>Total Points Issued</h3>
+                    <p class="kpi-value" id="kpi-issued">...</p>
+                    <span class="kpi-trend positive">+12.1% this month</span>
+                </div>
+                <div class="kpi-card">
+                    <h3>Total Points Redeemed</h3>
+                    <p class="kpi-value" id="kpi-redeemed">...</p>
+                    <span class="kpi-trend positive">+8.4% this month</span>
+                </div>
+                <div class="kpi-card highlight">
+                    <h3>Points Utilization Rate</h3>
+                    <p class="kpi-value" id="kpi-utilization">...</p>
+                    <span class="kpi-trend neutral">Target: > 45%</span>
+                </div>
+            </section>
+
+            <!-- Data Visualization and Tables -->
+            <section class="dashboard-body">
+                <!-- Chart Container -->
+                <div class="chart-container card">
+                    <h2>Points Issuance vs Redemption (Last 6 Months)</h2>
+                    <div class="canvas-wrapper">
+                        <canvas id="pointsChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Recent Activity Table -->
+                <div class="table-container card">
+                    <h2>Recent Point Transactions</h2>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Customer Name</th>
+                                <th>Action</th>
+                                <th>Points</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactions-body">
+                            <!-- Rows will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
