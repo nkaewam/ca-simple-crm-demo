@@ -1,6 +1,53 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Mock Data
-    const crmData = {
+    // --- Authentication Logic ---
+    const isLoggedIn = localStorage.getItem('isLoggedIn');
+    const path = window.location.pathname;
+    const isLoginPage = path.includes('login.html');
+
+    if (!isLoggedIn && !isLoginPage) {
+        window.location.href = 'login.html';
+        return;
+    }
+
+    if (isLoggedIn && isLoginPage) {
+        window.location.href = 'index.html';
+        return;
+    }
+
+    // Handle Login
+    if (isLoginPage) {
+        const loginForm = document.getElementById('login-form');
+        const errorMessage = document.getElementById('error-message');
+
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const username = loginForm.username.value;
+            const password = loginForm.password.value;
+
+            if (username === 'admin' && password === 'admin123') {
+                localStorage.setItem('isLoggedIn', 'true');
+                window.location.href = 'index.html';
+            } else {
+                errorMessage.style.display = 'block';
+            }
+        });
+        return; // Don't run dashboard code on login page
+    }
+
+    // Handle Logout
+    const logoutBtn = document.getElementById('logout-btn');
+    if (logoutBtn) {
+        logoutBtn.addEventListener('click', () => {
+            localStorage.removeItem('isLoggedIn');
+            window.location.href = 'login.html';
+        });
+    }
+
+    // --- Dashboard Logic (only if on index.html and logged in) ---
+    if (!isLoginPage) {
+        // Mock Data
+        const crmData = {
+...
         totalCustomers: 12450,
         pointsIssued: 2500000,
         pointsRedeemed: 1150000,
