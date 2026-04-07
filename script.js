@@ -1,4 +1,18 @@
+// Authentication Check
+if (localStorage.getItem('auth_token') !== 'logged_in') {
+    window.location.href = 'login.html';
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+    // Logout Logic
+    const logoutBtn = document.getElementById('logout-btn');
+    if (logoutBtn) {
+        logoutBtn.addEventListener('click', () => {
+            localStorage.removeItem('auth_token');
+            window.location.href = 'login.html';
+        });
+    }
+
     // Mock Data
     const crmData = {
         totalCustomers: 12450,
